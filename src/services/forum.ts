@@ -14,6 +14,8 @@ import {
   Timestamp,
   updateDoc,
   increment,
+  enableNetwork,
+  disableNetwork,
 } from 'firebase/firestore';
 
 // Main Thread types
@@ -51,23 +53,53 @@ const threadsCollection = collection(db, 'threads');
 // Get all threads
 export async function getThreads(): Promise<Thread[]> {
     const q = query(threadsCollection, orderBy('lastPostAt', 'desc'));
-    const snapshot = await getDocs(q);
-    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Thread));
+    try {
+        await enableNetwork(db);
+        const snapshot = await getDocs(q);
+        return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Thread));
+    } catch(e) {
+        console.error("Error getting threads: ", e);
+        // Attempt to disable network and read from cache on failure
+        try {
+            await disableNetwork(db);
+            const snapshot = await getDocs(q);
+             return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Thread));
+        } catch (cacheError) {
+             console.error("Error getting threads from cache: ", cacheError);
+             return []; // Return empty if both fail
+        }
+    }
 }
 
 // Get a single thread
 export async function getThread(id: string): Promise<Thread | null> {
     const threadDocRef = doc(db, 'threads', id);
-    const threadDoc = await getDoc(threadDocRef);
-
-    if (threadDoc.exists()) {
-        // Increment view count
-        await updateDoc(threadDocRef, {
-            views: increment(1)
-        });
-        return { id: threadDoc.id, ...threadDoc.data() } as Thread;
-    } else {
-        return null;
+    
+    try {
+        await enableNetwork(db);
+        const threadDoc = await getDoc(threadDocRef);
+        if (threadDoc.exists()) {
+            // Increment view count, but don't fail if offline
+            await updateDoc(threadDocRef, {
+                views: increment(1)
+            }).catch(err => console.log("Could not update view count, probably offline."));
+            return { id: threadDoc.id, ...threadDoc.data() } as Thread;
+        } else {
+            return null;
+        }
+    } catch(e) {
+         console.error("Error getting thread: ", e);
+        try {
+            await disableNetwork(db);
+            const threadDoc = await getDoc(threadDocRef);
+            if (threadDoc.exists()) {
+                 return { id: threadDoc.id, ...threadDoc.data() } as Thread;
+            }
+             return null;
+        } catch (cacheError) {
+            console.error("Error getting thread from cache: ", cacheError);
+            return null;
+        }
     }
 }
 
@@ -75,12 +107,26 @@ export async function getThread(id: string): Promise<Thread | null> {
 export async function getReplies(threadId: string): Promise<Reply[]> {
     const repliesCollection = collection(db, 'threads', threadId, 'replies');
     const q = query(repliesCollection, orderBy('createdAt', 'asc'));
-    const snapshot = await getDocs(q);
-    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Reply));
+    try {
+        await enableNetwork(db);
+        const snapshot = await getDocs(q);
+        return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Reply));
+    } catch(e) {
+        console.error("Error getting replies: ", e);
+        try {
+            await disableNetwork(db);
+            const snapshot = await getDocs(q);
+            return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Reply));
+        } catch (cacheError) {
+            console.error("Error getting replies from cache: ", cacheError);
+            return [];
+        }
+    }
 }
 
 // Add a new reply
 export async function addReply(threadId: string, replyData: ReplyInput): Promise<Reply> {
+    await enableNetwork(db);
     const repliesCollection = collection(db, 'threads', threadId, 'replies');
     const timestamp = serverTimestamp();
 

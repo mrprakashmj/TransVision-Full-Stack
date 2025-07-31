@@ -101,7 +101,7 @@ export default function ThreadPage() {
         <div className="flex flex-col items-center justify-center text-center py-10">
             <h1 className="font-headline text-3xl font-bold">Thread not found</h1>
             <p className="text-muted-foreground mt-2">
-                The discussion you are looking for does not exist.
+                The discussion you are looking for does not exist or could not be loaded.
             </p>
              <Button asChild className="mt-6">
                 <Link href="/community">
