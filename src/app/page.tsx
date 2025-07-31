@@ -68,12 +68,12 @@ export default function Home() {
               </div>
             </div>
             <Image
-              src="https://images.unsplash.com/photo-1604514256795-8ab73ce30006?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxJbmRpYW4lMjB0cmFuc2dlbmRlcnxlbnwwfHx8fDE3NTM5NzM0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080"
+              src="https://images.unsplash.com/photo-1541701494587-b959e78553f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMHB1cnBsZSUyMHBlYWNofGVufDB8fHx8MTc1Mzk3MzQzM3ww&ixlib=rb-4.1.0&q=80&w=1080"
               alt="Hero"
               width={550}
               height={550}
               className="mx-auto aspect-square overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
-              data-ai-hint="Indian transgender person"
+              data-ai-hint="empowerment hope"
             />
           </div>
         </div>
