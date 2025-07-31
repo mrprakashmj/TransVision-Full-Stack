@@ -58,10 +58,8 @@ export async function getThreads(): Promise<Thread[]> {
         const snapshot = await getDocs(q);
         return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Thread));
     } catch(e) {
-        console.error("Error getting threads: ", e);
-        // Attempt to disable network and read from cache on failure
+        console.error("Error getting threads, falling back to cache: ", e);
         try {
-            await disableNetwork(db);
             const snapshot = await getDocs(q);
              return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Thread));
         } catch (cacheError) {
@@ -80,7 +78,7 @@ export async function getThread(id: string): Promise<Thread | null> {
         const threadDoc = await getDoc(threadDocRef);
         if (threadDoc.exists()) {
             // Increment view count, but don't fail if offline
-            await updateDoc(threadDocRef, {
+            updateDoc(threadDocRef, {
                 views: increment(1)
             }).catch(err => console.log("Could not update view count, probably offline."));
             return { id: threadDoc.id, ...threadDoc.data() } as Thread;
@@ -88,9 +86,8 @@ export async function getThread(id: string): Promise<Thread | null> {
             return null;
         }
     } catch(e) {
-         console.error("Error getting thread: ", e);
+         console.error("Error getting thread, falling back to cache: ", e);
         try {
-            await disableNetwork(db);
             const threadDoc = await getDoc(threadDocRef);
             if (threadDoc.exists()) {
                  return { id: threadDoc.id, ...threadDoc.data() } as Thread;
@@ -112,9 +109,8 @@ export async function getReplies(threadId: string): Promise<Reply[]> {
         const snapshot = await getDocs(q);
         return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Reply));
     } catch(e) {
-        console.error("Error getting replies: ", e);
+        console.error("Error getting replies, falling back to cache: ", e);
         try {
-            await disableNetwork(db);
             const snapshot = await getDocs(q);
             return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Reply));
         } catch (cacheError) {
