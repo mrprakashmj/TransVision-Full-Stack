@@ -1,3 +1,4 @@
+
 import {
   Card,
   CardDescription,
@@ -52,24 +53,17 @@ export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
       <section className="w-full py-12 md:py-16 lg:py-24">
-        <div className="container grid items-center gap-6 px-4 md:px-6 lg:grid-cols-2 lg:gap-10">
-          <div className="space-y-4 text-center lg:text-left">
+        <div className="container px-4 text-center md:px-6">
+          <div className="space-y-4">
             <h1 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
               Welcome to TransVision
             </h1>
-            <p className="text-muted-foreground md:text-xl">
-              Your space for empowerment, resources, and connection. We're here to
-              support your journey with accessible tools and a strong community.
+            <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
+              Your space for empowerment, resources, and connection. We're here
+              to support your journey with accessible tools and a strong
+              community.
             </p>
           </div>
-          <Image
-            src="https://images.unsplash.com/photo-1604514256795-8ab73ce30006?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxJbmRpYW4lMjB0cmFuc2dlbmRlcnxlbnwwfHx8fDE3NTM5NzM0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080"
-            alt="A diverse group of people smiling and looking empowered"
-            width={600}
-            height={400}
-            className="mx-auto aspect-video overflow-hidden rounded-xl object-cover"
-            data-ai-hint="Indian transgender"
-          />
         </div>
       </section>
 
