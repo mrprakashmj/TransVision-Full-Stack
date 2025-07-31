@@ -16,6 +16,10 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useParams } from 'next/navigation';
+import { useState, type FormEvent } from 'react';
+import { useUser } from '@/context/user-context';
+import { useToast } from '@/hooks/use-toast';
+
 
 const forumThreads = [
     {
@@ -76,7 +80,7 @@ const forumThreads = [
 ];
 
 
-const replies = [
+const initialReplies = [
     {
       id: "r1",
       threadId: "1",
@@ -131,8 +135,15 @@ const replies = [
 
 export default function ThreadPage() {
   const params = useParams();
+  const { user } = useUser();
+  const { toast } = useToast();
   const thread = forumThreads.find((t) => t.id === params.id);
-  const threadReplies = replies.filter((r) => r.threadId === params.id);
+  
+  const [replies, setReplies] = useState(() =>
+    initialReplies.filter((r) => r.threadId === params.id)
+  );
+  const [newReply, setNewReply] = useState("");
+
 
   if (!thread) {
     return (
@@ -150,6 +161,37 @@ export default function ThreadPage() {
         </div>
     );
   }
+
+  const handleReplySubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!newReply.trim()) return;
+    if (!user) {
+        toast({
+            variant: "destructive",
+            title: "Not logged in",
+            description: "You must be logged in to post a reply.",
+        });
+        return;
+    }
+
+    const reply = {
+      id: `r${Date.now()}`,
+      threadId: thread.id,
+      author: user.displayName || user.email || "Anonymous",
+      authorInitials: user.displayName?.charAt(0) || user.email?.charAt(0).toUpperCase() || "A",
+      avatar: user.photoURL || "",
+      imageHint: "user avatar",
+      timestamp: "Just now",
+      content: newReply,
+    };
+
+    setReplies((prevReplies) => [...prevReplies, reply]);
+    setNewReply("");
+    toast({
+        title: "Success!",
+        description: "Your reply has been posted.",
+    });
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -186,10 +228,10 @@ export default function ThreadPage() {
         </CardContent>
       </Card>
 
-      <h2 className="font-headline text-2xl font-bold mt-4">{threadReplies.length} Replies</h2>
+      <h2 className="font-headline text-2xl font-bold mt-4">{replies.length} Replies</h2>
 
       <div className="space-y-6">
-        {threadReplies.map((reply) => (
+        {replies.map((reply) => (
             <Card key={reply.id}>
                 <CardHeader>
                     <div className="flex items-center gap-4">
@@ -213,22 +255,31 @@ export default function ThreadPage() {
       </div>
 
        <Card>
-            <CardHeader>
-                <CardTitle className="font-headline text-xl">
-                    Join the conversation
-                </CardTitle>
-                <CardDescription>
-                    Share your thoughts and reply to this thread.
-                </CardDescription>
-            </CardHeader>
-            <CardContent>
-                <Textarea placeholder="Write your reply here..." className="min-h-32"/>
-            </CardContent>
-            <CardFooter>
-                <Button>Post Reply</Button>
-            </CardFooter>
+            <form onSubmit={handleReplySubmit}>
+                <CardHeader>
+                    <CardTitle className="font-headline text-xl">
+                        Join the conversation
+                    </CardTitle>
+                    <CardDescription>
+                        Share your thoughts and reply to this thread.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Textarea 
+                        placeholder="Write your reply here..." 
+                        className="min-h-32"
+                        value={newReply}
+                        onChange={(e) => setNewReply(e.target.value)}
+                        />
+                </CardContent>
+                <CardFooter>
+                    <Button type="submit">Post Reply</Button>
+                </CardFooter>
+            </form>
         </Card>
 
     </div>
   );
 }
+
+    
