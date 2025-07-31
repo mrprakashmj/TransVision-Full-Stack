@@ -18,78 +18,46 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-
-const forumThreads = [
-  {
-    id: "1",
-    title: "Celebrating a Small Win: My Name Change is Official!",
-    author: "Alex J.",
-    authorInitials: "AJ",
-    avatar: "https://images.unsplash.com/photo-1711446731875-82e07f8c11b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8SW5kaWFuJTIwcGVyc29ufGVufDB8fHx8MTc1Mzk3NTQxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-    replies: 42,
-    views: 1200,
-    lastPost: "15m ago",
-    tags: ["milestone", "legal"],
-    imageHint: "Indian person",
-  },
-  {
-    id: "2",
-    title: "Tips for coming out at work?",
-    author: "Samira K.",
-    authorInitials: "SK",
-    avatar: "https://images.unsplash.com/photo-1656236577401-6c60e0baeed5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxJbmRpYW4lMjB3b21hbnxlbnwwfHx8fDE3NTM5NzU0MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    replies: 18,
-    views: 854,
-    lastPost: "1h ago",
-    tags: ["advice", "employment"],
-    imageHint: "Indian woman",
-  },
-  {
-    id: "3",
-    title: "Navigating Healthcare: Finding a Good Endocrinologist",
-    author: "Casey L.",
-    authorInitials: "CL",
-    avatar: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxJbmRpYW4lMjBkb2N0b3J8ZW58MHx8fHwxNzUzOTc1NDE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-    replies: 33,
-    views: 2300,
-    lastPost: "3h ago",
-    tags: ["healthcare", "discussion"],
-    imageHint: "Indian doctor",
-  },
-  {
-    id: "4",
-    title: "Book Club: 'Detransition, Baby' by Torrey Peters",
-    author: "Morgan R.",
-    authorInitials: "MR",
-    avatar: "https://images.unsplash.com/photo-1525451350286-a21d5aef139c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjByZWFkaW5nfGVufDB8fHx8MTc1Mzk3NTQxNHww&ixlib=rb-4.1.0&q=80&w=1080",
-    replies: 112,
-    views: 4500,
-    lastPost: "2d ago",
-    tags: ["community", "media"],
-    imageHint: "person reading",
-  },
-    {
-    id: "5",
-    title: "How do you practice self-care on tough days?",
-    author: "Taylor B.",
-    authorInitials: "TB",
-    avatar: "https://images.unsplash.com/photo-1574783797574-e7fc2348caf8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBtZWRpdGF0aW5nfGVufDB8fHx8MTc1Mzk3NTQxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-    replies: 56,
-    views: 1900,
-    lastPost: "1d ago",
-    tags: ["mental-health", "self-care"],
-    imageHint: "person meditating",
-  },
-];
+import { useEffect, useState } from 'react';
+import { getThreads, type Thread } from '@/services/forum';
+import { Skeleton } from '@/components/ui/skeleton';
+import { formatDistanceToNow } from 'date-fns';
 
 export default function CommunityPage() {
   const router = useRouter();
+  const [threads, setThreads] = useState<Thread[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchThreads = async () => {
+      try {
+        const fetchedThreads = await getThreads();
+        setThreads(fetchedThreads);
+      } catch (error) {
+        console.error("Failed to fetch threads:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchThreads();
+  }, []);
+
 
   const handleRowClick = (id: string) => {
     router.push(`/community/${id}`);
   };
+
+  const getTimeAgo = (timestamp: any) => {
+    if (!timestamp) return 'N/A';
+    // Check if timestamp is a Firestore timestamp and convert it
+    if (timestamp.toDate) {
+      return formatDistanceToNow(timestamp.toDate(), { addSuffix: true });
+    }
+    // Fallback for string or number dates
+    return formatDistanceToNow(new Date(timestamp), { addSuffix: true });
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -117,30 +85,49 @@ export default function CommunityPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {forumThreads.map((thread) => (
-                <TableRow key={thread.id} onClick={() => handleRowClick(thread.id)} className="cursor-pointer">
-                  <TableCell>
-                    <div className="flex items-center gap-4">
-                      <Avatar className="hidden h-9 w-9 sm:flex">
-                        <AvatarImage src={thread.avatar} alt="Avatar" data-ai-hint={thread.imageHint}/>
-                        <AvatarFallback>{thread.authorInitials}</AvatarFallback>
-                      </Avatar>
-                      <div className="grid gap-1">
-                        <p className="font-medium leading-none">{thread.title}</p>
-                        <p className="text-sm text-muted-foreground">
-                          by {thread.author}
-                        </p>
-                         <div className="flex flex-wrap gap-1 pt-1">
-                          {thread.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
+              {loading ? (
+                 Array.from({ length: 5 }).map((_, i) => (
+                  <TableRow key={i}>
+                    <TableCell>
+                      <div className="flex items-center gap-4">
+                        <Skeleton className="hidden h-9 w-9 rounded-full sm:flex" />
+                        <div className="grid gap-1">
+                           <Skeleton className="h-4 w-64" />
+                           <Skeleton className="h-3 w-32" />
                         </div>
                       </div>
-                    </div>
-                  </TableCell>
-                  <TableCell className="hidden text-center sm:table-cell">{thread.replies}</TableCell>
-                  <TableCell className="hidden text-center md:table-cell">{thread.views}</TableCell>
-                  <TableCell className="text-right">{thread.lastPost}</TableCell>
-                </TableRow>
-              ))}
+                    </TableCell>
+                    <TableCell className="hidden text-center sm:table-cell"><Skeleton className="h-4 w-8 mx-auto" /></TableCell>
+                    <TableCell className="hidden text-center md:table-cell"><Skeleton className="h-4 w-12 mx-auto" /></TableCell>
+                    <TableCell className="text-right"><Skeleton className="h-4 w-16 ml-auto" /></TableCell>
+                  </TableRow>
+                 ))
+              ) : (
+                threads.map((thread) => (
+                  <TableRow key={thread.id} onClick={() => handleRowClick(thread.id)} className="cursor-pointer">
+                    <TableCell>
+                      <div className="flex items-center gap-4">
+                        <Avatar className="hidden h-9 w-9 sm:flex">
+                          <AvatarImage src={thread.avatar} alt="Avatar" data-ai-hint={thread.imageHint}/>
+                          <AvatarFallback>{thread.authorInitials}</AvatarFallback>
+                        </Avatar>
+                        <div className="grid gap-1">
+                          <p className="font-medium leading-none">{thread.title}</p>
+                          <p className="text-sm text-muted-foreground">
+                            by {thread.author}
+                          </p>
+                           <div className="flex flex-wrap gap-1 pt-1">
+                            {thread.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
+                          </div>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="hidden text-center sm:table-cell">{thread.repliesCount || 0}</TableCell>
+                    <TableCell className="hidden text-center md:table-cell">{thread.views || 0}</TableCell>
+                    <TableCell className="text-right">{getTimeAgo(thread.lastPostAt)}</TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </CardContent>
