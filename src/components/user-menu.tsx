@@ -33,7 +33,7 @@ export default function UserMenu() {
   if (!user) {
     return (
       <div className="flex items-center gap-2">
-        <Button asChild variant="ghost">
+        <Button asChild variant="outline">
           <Link href="/login">Login</Link>
         </Button>
         <Button asChild>
