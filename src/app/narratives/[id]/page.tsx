@@ -14,10 +14,9 @@ import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 import { narratives } from '@/lib/narratives';
 import Image from 'next/image';
-import { use } from 'react';
 
 export default function NarrativeDetailPage() {
-  const params = use(useParams());
+  const params = useParams();
   const narrative = narratives.find(n => n.id === params.id);
 
   if (!narrative) {
