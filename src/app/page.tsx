@@ -63,7 +63,7 @@ export default function Home() {
             </p>
           </div>
           <Image
-            src="https://placehold.co/600x400.png"
+            src="https://images.unsplash.com/photo-1604514256795-8ab73ce30006?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxJbmRpYW4lMjB0cmFuc2dlbmRlcnxlbnwwfHx8fDE3NTM5NzM0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080"
             alt="A diverse group of people smiling and looking empowered"
             width={600}
             height={400}
