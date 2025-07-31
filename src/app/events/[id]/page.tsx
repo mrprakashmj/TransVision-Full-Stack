@@ -1,7 +1,6 @@
 
 'use client';
 
-import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import {
   Card,
@@ -14,9 +13,8 @@ import { Button } from '@/components/ui/button';
 import { ArrowLeft, Calendar, MapPin, Mail, Phone } from 'lucide-react';
 import { events } from '@/lib/events';
 
-export default function EventDetailPage() {
-  const { id } = useParams();
-  const event = events.find((e) => e.id === id);
+export default function EventDetailPage({ params }: { params: { id: string } }) {
+  const event = events.find((e) => e.id === params.id);
 
   if (!event) {
     return (
@@ -77,7 +75,7 @@ export default function EventDetailPage() {
                 <p><strong>How to RSVP:</strong> {event.rsvp}</p>
                 <div className="flex items-center gap-4">
                     <Mail className="h-5 w-5 text-muted-foreground"/>
-                    <a href="mailto:events@transvision.org" className="hover:underline">events@transvision.org</a>
+                    <a href="mailto:pandaswensuu@gmail.com" className="hover:underline">pandaswensuu@gmail.com</a>
                 </div>
                  <div className="flex items-center gap-4">
                     <Phone className="h-5 w-5 text-muted-foreground"/>
