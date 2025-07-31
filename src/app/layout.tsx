@@ -11,6 +11,8 @@ import {
 import { Toaster } from '@/components/ui/toaster';
 import Logo from '@/components/logo';
 import MainNav from '@/components/main-nav';
+import { UserProvider } from '@/context/user-context';
+import UserMenu from '@/components/user-menu';
 
 export const metadata: Metadata = {
   title: 'TransVision',
@@ -38,27 +40,32 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <SidebarProvider>
-          <Sidebar>
-            <SidebarHeader>
-              <Logo />
-            </SidebarHeader>
-            <SidebarContent>
-              <MainNav />
-            </SidebarContent>
-          </Sidebar>
-          <SidebarInset>
-            <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
-              <SidebarTrigger className="md:hidden" />
-              <div className="md:hidden">
+        <UserProvider>
+          <SidebarProvider>
+            <Sidebar>
+              <SidebarHeader>
                 <Logo />
-              </div>
-            </header>
-            <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
-              {children}
-            </main>
-          </SidebarInset>
-        </SidebarProvider>
+              </SidebarHeader>
+              <SidebarContent>
+                <MainNav />
+              </SidebarContent>
+            </Sidebar>
+            <SidebarInset>
+              <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b bg-background/95 px-4 backdrop-blur-sm sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+                <div className="flex items-center gap-4">
+                  <SidebarTrigger className="md:hidden" />
+                  <div className="md:hidden">
+                    <Logo />
+                  </div>
+                </div>
+                <UserMenu />
+              </header>
+              <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+                {children}
+              </main>
+            </SidebarInset>
+          </SidebarProvider>
+        </UserProvider>
         <Toaster />
       </body>
     </html>

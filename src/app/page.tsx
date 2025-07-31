@@ -52,17 +52,22 @@ const features = [
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
-      <section className="w-full py-12 md:py-16 lg:py-24">
-        <div className="container px-4 text-center md:px-6">
-          <div className="space-y-4">
-            <h1 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
-              Welcome to TransVision
-            </h1>
-            <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
-              Your space for empowerment, resources, and connection. We're here
-              to support your journey with accessible tools and a strong
-              community.
-            </p>
+       <section className="w-full">
+        <div className="container px-4 md:px-6">
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:grid-cols-[1fr_550px]">
+            <div className="flex flex-col justify-center space-y-4 text-center lg:text-left">
+              <div className="space-y-2">
+                <h1 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
+                  Welcome to TransVision
+                </h1>
+                <p className="max-w-[600px] text-muted-foreground md:text-xl">
+                  Your space for empowerment, resources, and connection. We're
+                  here to support your journey with accessible tools and a strong
+                  community.
+                </p>
+              </div>
+            </div>
+            
           </div>
         </div>
       </section>
