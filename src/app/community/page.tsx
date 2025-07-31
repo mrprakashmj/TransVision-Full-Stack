@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/table';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { getThreads, type Thread } from '@/services/forum';
+import { forumThreads, replies, type Thread } from '@/lib/forum-data';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatDistanceToNow } from 'date-fns';
 
@@ -30,18 +30,16 @@ export default function CommunityPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchThreads = async () => {
-      try {
-        const fetchedThreads = await getThreads();
-        setThreads(fetchedThreads);
-      } catch (error) {
-        console.error("Failed to fetch threads:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchThreads();
+    // Simulate fetching threads
+    setLoading(true);
+    setTimeout(() => {
+      const threadsWithCounts = forumThreads.map(thread => ({
+        ...thread,
+        repliesCount: replies.filter(r => r.threadId === thread.id).length
+      }));
+      setThreads(threadsWithCounts);
+      setLoading(false);
+    }, 500);
   }, []);
 
 
@@ -51,11 +49,6 @@ export default function CommunityPage() {
 
   const getTimeAgo = (timestamp: any) => {
     if (!timestamp) return 'N/A';
-    // Check if timestamp is a Firestore timestamp and convert it
-    if (timestamp.toDate) {
-      return formatDistanceToNow(timestamp.toDate(), { addSuffix: true });
-    }
-    // Fallback for string or number dates
     return formatDistanceToNow(new Date(timestamp), { addSuffix: true });
   }
 

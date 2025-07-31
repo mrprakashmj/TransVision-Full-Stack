@@ -19,7 +19,7 @@ import { useParams } from 'next/navigation';
 import { useState, type FormEvent, useEffect } from 'react';
 import { useUser } from '@/context/user-context';
 import { useToast } from '@/hooks/use-toast';
-import { getThread, getReplies, addReply, type Thread, type Reply } from '@/services/forum';
+import { forumThreads, replies as mockReplies, type Thread, type Reply } from '@/lib/forum-data';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatDistanceToNow } from 'date-fns';
 
@@ -38,31 +38,21 @@ export default function ThreadPage() {
   useEffect(() => {
     if (!threadId) return;
 
-    const fetchThreadData = async () => {
-      setLoading(true);
-      try {
-        const threadData = await getThread(threadId);
-        if (threadData) {
-          setThread(threadData);
-          const repliesData = await getReplies(threadId);
-          setReplies(repliesData);
+    setLoading(true);
+    // Simulate fetching data
+    setTimeout(() => {
+        const foundThread = forumThreads.find((t) => t.id === threadId);
+        if (foundThread) {
+          setThread(foundThread);
+          const threadReplies = mockReplies.filter((r) => r.threadId === threadId);
+          setReplies(threadReplies);
         } else {
           setThread(null);
         }
-      } catch (error) {
-        console.error("Failed to fetch thread data:", error);
-        toast({
-            variant: "destructive",
-            title: "Error",
-            description: "Failed to load the thread. Please try again later.",
-        });
-      } finally {
         setLoading(false);
-      }
-    };
-    
-    fetchThreadData();
-  }, [threadId, toast]);
+    }, 500);
+
+  }, [threadId]);
 
 
   if (loading) {
@@ -126,37 +116,29 @@ export default function ThreadPage() {
     }
     setReplying(true);
 
-    try {
-        const newReplyData = await addReply(thread.id, {
+    // Simulate adding a reply
+    setTimeout(() => {
+        const reply: Reply = {
+            id: (replies.length + 1).toString(),
+            threadId: thread.id,
             content: newReply,
             author: user.displayName || user.email || "Anonymous",
-            authorId: user.uid,
             authorInitials: user.displayName?.charAt(0) || user.email?.charAt(0).toUpperCase() || "A",
-            avatar: user.photoURL || "",
-        });
-        setReplies((prevReplies) => [...prevReplies, newReplyData]);
+            avatar: user.photoURL || `https://placehold.co/40x40.png`,
+            createdAt: new Date().toISOString(),
+        };
+        setReplies((prevReplies) => [...prevReplies, reply]);
         setNewReply("");
         toast({
             title: "Success!",
             description: "Your reply has been posted.",
         });
-    } catch (error) {
-        console.error("Error posting reply:", error);
-        toast({
-            variant: "destructive",
-            title: "Error",
-            description: "Could not post your reply. Please try again.",
-        });
-    } finally {
         setReplying(false);
-    }
+    }, 500);
   };
   
     const getTimeAgo = (timestamp: any) => {
         if (!timestamp) return '...';
-        if (timestamp.toDate) {
-            return formatDistanceToNow(timestamp.toDate(), { addSuffix: true });
-        }
         return formatDistanceToNow(new Date(timestamp), { addSuffix: true });
     }
 
