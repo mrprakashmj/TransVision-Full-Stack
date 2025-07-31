@@ -13,42 +13,42 @@ const narratives = [
     author: "Kai M.",
     excerpt: "It wasn't a single moment, but a series of small steps. Waking up each day and choosing to be me, unapologetically.",
     image: "https://placehold.co/600x400.png",
-    imageHint: "hopeful person"
+    imageHint: "Indian sunrise"
   },
   {
     title: "Art as Advocacy",
     author: "Elara V.",
     excerpt: "I found my voice not in words, but in colors and shapes. My art became my activism, a canvas for change.",
     image: "https://placehold.co/600x400.png",
-    imageHint: "art supplies"
+    imageHint: "Indian art"
   },
   {
     title: "Building Bridges in the Workplace",
     author: "Jordan T.",
     excerpt: "Leading the first LGBTQ+ resource group at my company was daunting, but it transformed our culture.",
     image: "https://placehold.co/600x400.png",
-    imageHint: "office collaboration"
+    imageHint: "Indian office"
   },
    {
     title: "A Parent's Perspective",
     author: "Maria G.",
     excerpt: "Loving my child was never in question. Learning to be their fiercest advocate was a journey I embraced with all my heart.",
     image: "https://placehold.co/600x400.png",
-    imageHint: "family hug"
+    imageHint: "Indian family"
   },
    {
     title: "Finding My Strength in Sports",
     author: "Leo F.",
     excerpt: "They said I didn't belong on the field. I proved them wrong, one game, one victory at a time.",
     image: "https://placehold.co/600x400.png",
-    imageHint: "running track"
+    imageHint: "cricket match"
   },
    {
     title: "The Quiet Activism of Being Seen",
     author: "Rowan S.",
     excerpt: "Sometimes, the most radical thing you can do is simply exist, to be visible in a world that tries to erase you.",
     image: "https://placehold.co/600x400.png",
-    imageHint: "city street"
+    imageHint: "Mumbai street"
   },
 ];
 

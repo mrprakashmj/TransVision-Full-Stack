@@ -26,6 +26,7 @@ const forumThreads = [
     views: 1200,
     lastPost: "15m ago",
     tags: ["milestone", "legal"],
+    imageHint: "Indian person",
   },
   {
     title: "Tips for coming out at work?",
@@ -36,6 +37,7 @@ const forumThreads = [
     views: 854,
     lastPost: "1h ago",
     tags: ["advice", "employment"],
+    imageHint: "Indian woman",
   },
   {
     title: "Navigating Healthcare: Finding a Good Endocrinologist",
@@ -46,6 +48,7 @@ const forumThreads = [
     views: 2300,
     lastPost: "3h ago",
     tags: ["healthcare", "discussion"],
+    imageHint: "Indian doctor",
   },
   {
     title: "Book Club: 'Detransition, Baby' by Torrey Peters",
@@ -56,6 +59,7 @@ const forumThreads = [
     views: 4500,
     lastPost: "2d ago",
     tags: ["community", "media"],
+    imageHint: "person reading",
   },
     {
     title: "How do you practice self-care on tough days?",
@@ -66,6 +70,7 @@ const forumThreads = [
     views: 1900,
     lastPost: "1d ago",
     tags: ["mental-health", "self-care"],
+    imageHint: "person meditating",
   },
 ];
 
@@ -101,7 +106,7 @@ export default function CommunityPage() {
                   <TableCell>
                     <div className="flex items-center gap-4">
                       <Avatar className="hidden h-9 w-9 sm:flex">
-                        <AvatarImage src={thread.avatar} alt="Avatar" data-ai-hint="person"/>
+                        <AvatarImage src={thread.avatar} alt="Avatar" data-ai-hint={thread.imageHint}/>
                         <AvatarFallback>{thread.authorInitials}</AvatarFallback>
                       </Avatar>
                       <div className="grid gap-1">
