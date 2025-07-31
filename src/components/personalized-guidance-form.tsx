@@ -24,8 +24,8 @@ import { useToast } from '@/hooks/use-toast';
 const formSchema = z.object({
   situation: z
     .string()
-    .min(30, {
-      message: 'Please describe your situation in at least 30 characters.',
+    .min(1, {
+      message: 'Please describe your situation.',
     })
     .max(2000, {
       message: 'Your description must be 2000 characters or less.',
