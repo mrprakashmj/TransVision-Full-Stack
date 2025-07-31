@@ -12,8 +12,10 @@ import {
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Calendar, MapPin, Mail, Phone } from 'lucide-react';
 import { events } from '@/lib/events';
+import { useParams } from 'next/navigation';
 
-export default function EventDetailPage({ params }: { params: { id: string } }) {
+export default function EventDetailPage() {
+  const params = useParams();
   const event = events.find((e) => e.id === params.id);
 
   if (!event) {
@@ -79,7 +81,7 @@ export default function EventDetailPage({ params }: { params: { id: string } }) 
                 </div>
                  <div className="flex items-center gap-4">
                     <Phone className="h-5 w-5 text-muted-foreground"/>
-                    <span>+91 123-456-7890</span>
+                    <span>+91 9345339305</span>
                 </div>
               </div>
           </CardContent>
