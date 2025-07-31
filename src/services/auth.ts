@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -6,6 +7,8 @@ import {
   signInWithRedirect,
   GoogleAuthProvider,
   signOut as firebaseSignOut,
+  inMemoryPersistence,
+  setPersistence,
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 
@@ -42,7 +45,14 @@ export async function signInWithEmail(email, password) {
 export async function signInWithGoogle() {
   try {
     await signInWithRedirect(auth, googleProvider);
-  } catch (error) {
+  } catch (error: any) {
+    if (error.code === 'auth/unauthorized-domain') {
+      const newError = new Error(
+        'This domain is not authorized for Google Sign-In. Please add it to your Firebase project\'s authorized domains in the Firebase Console.'
+      );
+      console.error(newError.message);
+      throw newError;
+    }
     console.error("Error signing in with Google:", error);
     throw error;
   }
