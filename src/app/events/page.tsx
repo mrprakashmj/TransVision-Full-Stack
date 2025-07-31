@@ -1,3 +1,6 @@
+
+'use client';
+
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -8,37 +11,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Calendar, MapPin } from 'lucide-react';
-
-const events = [
-  {
-    title: "Self-Advocacy Workshop",
-    date: "October 26, 2024",
-    time: "2:00 PM - 4:00 PM",
-    location: "Online",
-    description: "Learn effective strategies for self-advocacy in healthcare and workplace settings. Led by community experts.",
-  },
-  {
-    title: "Community Meetup & Social",
-    date: "November 5, 2024",
-    time: "6:00 PM - 8:00 PM",
-    location: "The Community Center, Room 3",
-    description: "A casual get-together for transgender individuals and allies. Light refreshments will be served.",
-  },
-  {
-    title: "Legal Rights Q&A Session",
-    date: "November 18, 2024",
-    time: "7:00 PM - 8:30 PM",
-    location: "Online",
-    description: "An open Q&A session with legal professionals specializing in transgender rights. Bring your questions.",
-  },
-  {
-    title: "Transgender Day of Remembrance Vigil",
-    date: "November 20, 2024",
-    time: "7:00 PM",
-    location: "City Hall Plaza",
-    description: "Join us as we honor the memory of those whose lives were lost in acts of anti-transgender violence.",
-  },
-];
+import Link from 'next/link';
+import { events } from '@/lib/events';
 
 export default function EventsPage() {
   return (
@@ -51,10 +25,10 @@ export default function EventsPage() {
       </div>
        <div className="grid gap-6 md:grid-cols-2">
         {events.map((event) => (
-          <Card key={event.title} className="flex flex-col">
+          <Card key={event.id} className="flex flex-col">
             <CardHeader>
               <CardTitle className="font-headline text-xl">{event.title}</CardTitle>
-              <CardDescription>{event.description}</CardDescription>
+              <CardDescription>{event.shortDescription}</CardDescription>
             </CardHeader>
             <CardContent className="flex-grow space-y-4">
               <div className="flex items-center text-sm text-muted-foreground">
@@ -67,7 +41,9 @@ export default function EventsPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button>RSVP / More Info</Button>
+              <Button asChild>
+                <Link href={`/events/${event.id}`}>RSVP / More Info</Link>
+              </Button>
             </CardFooter>
           </Card>
         ))}
