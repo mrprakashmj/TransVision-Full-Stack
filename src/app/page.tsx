@@ -67,7 +67,14 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            
+            <Image
+              src="https://images.unsplash.com/photo-1604514256795-8ab73ce30006?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxJbmRpYW4lMjB0cmFuc2dlbmRlcnxlbnwwfHx8fDE3NTM5NzM0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080"
+              alt="Hero"
+              width={550}
+              height={550}
+              className="mx-auto aspect-square overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
+              data-ai-hint="Indian transgender person"
+            />
           </div>
         </div>
       </section>
