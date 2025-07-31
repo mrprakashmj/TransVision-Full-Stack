@@ -51,8 +51,8 @@ const features = [
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
-      <section className="w-full">
-        <div className="container grid items-center gap-6 px-4 py-12 md:px-6 lg:grid-cols-2 lg:gap-10 lg:py-24">
+      <section className="w-full py-12 md:py-16 lg:py-24">
+        <div className="container grid items-center gap-6 px-4 md:px-6 lg:grid-cols-2 lg:gap-10">
           <div className="space-y-4 text-center lg:text-left">
             <h1 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
               Welcome to TransVision
