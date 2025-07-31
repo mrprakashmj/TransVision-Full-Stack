@@ -16,8 +16,8 @@ import { narratives } from '@/lib/narratives';
 import Image from 'next/image';
 
 export default function NarrativeDetailPage() {
-  const params = useParams();
-  const narrative = narratives.find(n => n.id === params.id);
+  const { id } = useParams();
+  const narrative = narratives.find(n => n.id === id);
 
   if (!narrative) {
     return (

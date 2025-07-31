@@ -24,8 +24,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { formatDistanceToNow } from 'date-fns';
 
 export default function ThreadPage() {
-  const params = useParams();
-  const threadId = params.id as string;
+  const { id: threadId } = useParams();
   const { user } = useUser();
   const { toast } = useToast();
 

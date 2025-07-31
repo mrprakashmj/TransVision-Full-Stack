@@ -15,8 +15,8 @@ import { ArrowLeft, Calendar, MapPin, Mail, Phone } from 'lucide-react';
 import { events } from '@/lib/events';
 
 export default function EventDetailPage() {
-  const params = useParams();
-  const event = events.find((e) => e.id === params.id);
+  const { id } = useParams();
+  const event = events.find((e) => e.id === id);
 
   if (!event) {
     return (
