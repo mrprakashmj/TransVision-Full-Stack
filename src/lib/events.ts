@@ -3,7 +3,7 @@ export const events = [
   {
     id: "1",
     title: "Self-Advocacy Workshop",
-    date: "October 26, 2024",
+    date: "August 17, 2024",
     time: "2:00 PM - 4:00 PM",
     location: "Online (Zoom)",
     shortDescription: "Learn effective strategies for self-advocacy in healthcare and workplace settings. Led by community experts.",
@@ -17,7 +17,7 @@ export const events = [
   {
     id: "2",
     title: "Community Meetup & Social",
-    date: "November 5, 2024",
+    date: "September 5, 2024",
     time: "6:00 PM - 8:00 PM",
     location: "The Community Center, Room 3",
     shortDescription: "A casual get-together for transgender individuals and allies. Light refreshments will be served.",
@@ -31,7 +31,7 @@ export const events = [
   {
     id: "3",
     title: "Legal Rights Q&A Session",
-    date: "November 18, 2024",
+    date: "September 18, 2024",
     time: "7:00 PM - 8:30 PM",
     location: "Online (Microsoft Teams)",
     shortDescription: "An open Q&A session with legal professionals specializing in transgender rights. Bring your questions.",
