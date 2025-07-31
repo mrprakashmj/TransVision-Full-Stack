@@ -13,9 +13,10 @@ import {
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Calendar, MapPin, Mail, Phone } from 'lucide-react';
 import { events } from '@/lib/events';
+import { use } from 'react';
 
 export default function EventDetailPage() {
-  const params = useParams();
+  const params = use(useParams());
   const event = events.find((e) => e.id === params.id);
 
   if (!event) {

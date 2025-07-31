@@ -16,7 +16,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useParams } from 'next/navigation';
-import { useState, type FormEvent, useEffect } from 'react';
+import { useState, type FormEvent, useEffect, use } from 'react';
 import { useUser } from '@/context/user-context';
 import { useToast } from '@/hooks/use-toast';
 import { forumThreads, replies as mockReplies, type Thread, type Reply } from '@/lib/forum-data';
@@ -24,7 +24,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { formatDistanceToNow } from 'date-fns';
 
 export default function ThreadPage() {
-  const params = useParams();
+  const params = use(useParams());
   const threadId = params.id as string;
   const { user } = useUser();
   const { toast } = useToast();
