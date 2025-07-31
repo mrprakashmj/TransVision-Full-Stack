@@ -15,6 +15,7 @@ import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
+import { useParams } from 'next/navigation';
 
 const forumThreads = [
     {
@@ -128,7 +129,8 @@ const replies = [
     }
 ];
 
-export default function ThreadPage({ params }: { params: { id: string } }) {
+export default function ThreadPage() {
+  const params = useParams();
   const thread = forumThreads.find((t) => t.id === params.id);
   const threadReplies = replies.filter((r) => r.threadId === params.id);
 
