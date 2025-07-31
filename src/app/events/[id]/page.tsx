@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Calendar, MapPin, Ticket } from 'lucide-react';
+import { ArrowLeft, Calendar, MapPin, Mail, Phone } from 'lucide-react';
 import { events } from '@/lib/events';
 
 export default function EventDetailPage() {
@@ -66,19 +66,23 @@ export default function EventDetailPage() {
       
       <Card className="mt-6">
           <CardHeader>
-              <CardTitle className="font-headline text-2xl">Registration</CardTitle>
+              <CardTitle className="font-headline text-2xl">Contact & RSVP</CardTitle>
               <CardDescription>
-                  Ready to join? Register now to secure your spot.
+                  Have questions or want to RSVP? Get in touch with the organizers.
               </CardDescription>
           </CardHeader>
           <CardContent>
               <div className="space-y-4">
                 <p><strong>Cost:</strong> {event.cost}</p>
                 <p><strong>How to RSVP:</strong> {event.rsvp}</p>
-                <Button size="lg" className="w-full sm:w-auto">
-                    <Ticket className="mr-2"/>
-                    Register for this Event
-                </Button>
+                <div className="flex items-center gap-4">
+                    <Mail className="h-5 w-5 text-muted-foreground"/>
+                    <a href="mailto:events@transvision.org" className="hover:underline">events@transvision.org</a>
+                </div>
+                 <div className="flex items-center gap-4">
+                    <Phone className="h-5 w-5 text-muted-foreground"/>
+                    <span>+91 123-456-7890</span>
+                </div>
               </div>
           </CardContent>
       </Card>
