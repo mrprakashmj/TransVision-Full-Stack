@@ -1,3 +1,6 @@
+
+'use client';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -15,9 +18,12 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 const forumThreads = [
   {
+    id: "1",
     title: "Celebrating a Small Win: My Name Change is Official!",
     author: "Alex J.",
     authorInitials: "AJ",
@@ -29,6 +35,7 @@ const forumThreads = [
     imageHint: "Indian person",
   },
   {
+    id: "2",
     title: "Tips for coming out at work?",
     author: "Samira K.",
     authorInitials: "SK",
@@ -40,6 +47,7 @@ const forumThreads = [
     imageHint: "Indian woman",
   },
   {
+    id: "3",
     title: "Navigating Healthcare: Finding a Good Endocrinologist",
     author: "Casey L.",
     authorInitials: "CL",
@@ -51,6 +59,7 @@ const forumThreads = [
     imageHint: "Indian doctor",
   },
   {
+    id: "4",
     title: "Book Club: 'Detransition, Baby' by Torrey Peters",
     author: "Morgan R.",
     authorInitials: "MR",
@@ -62,6 +71,7 @@ const forumThreads = [
     imageHint: "person reading",
   },
     {
+    id: "5",
     title: "How do you practice self-care on tough days?",
     author: "Taylor B.",
     authorInitials: "TB",
@@ -75,6 +85,12 @@ const forumThreads = [
 ];
 
 export default function CommunityPage() {
+  const router = useRouter();
+
+  const handleRowClick = (id: string) => {
+    router.push(`/community/${id}`);
+  };
+
   return (
     <div className="flex flex-col gap-4">
       <div className="text-left">
@@ -102,7 +118,7 @@ export default function CommunityPage() {
             </TableHeader>
             <TableBody>
               {forumThreads.map((thread) => (
-                <TableRow key={thread.title}>
+                <TableRow key={thread.id} onClick={() => handleRowClick(thread.id)} className="cursor-pointer">
                   <TableCell>
                     <div className="flex items-center gap-4">
                       <Avatar className="hidden h-9 w-9 sm:flex">
