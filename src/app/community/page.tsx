@@ -32,14 +32,12 @@ export default function CommunityPage() {
   useEffect(() => {
     // Simulate fetching threads
     setLoading(true);
-    setTimeout(() => {
-      const threadsWithCounts = forumThreads.map(thread => ({
-        ...thread,
-        repliesCount: replies.filter(r => r.threadId === thread.id).length
-      }));
-      setThreads(threadsWithCounts);
-      setLoading(false);
-    }, 500);
+    const threadsWithCounts = forumThreads.map(thread => ({
+      ...thread,
+      repliesCount: replies.filter(r => r.threadId === thread.id).length
+    }));
+    setThreads(threadsWithCounts);
+    setLoading(false);
   }, []);
 
 

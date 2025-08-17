@@ -34,10 +34,10 @@ export default function UserMenu() {
     return (
       <div className="flex items-center gap-2">
         <Button asChild variant="outline">
-          <Link href="/login">Login</Link>
+          <Link href="/login" prefetch={true}>Login</Link>
         </Button>
         <Button asChild>
-          <Link href="/signup">Sign Up</Link>
+          <Link href="/signup" prefetch={true}>Sign Up</Link>
         </Button>
       </div>
     );

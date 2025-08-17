@@ -23,8 +23,8 @@ import { forumThreads, replies as mockReplies, type Thread, type Reply } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatDistanceToNow } from 'date-fns';
 
-export default function ThreadPage() {
-  const { id: threadId } = useParams();
+export default function ThreadPage({ params }: { params: { id: string } }) {
+  const { id: threadId } = params;
   const { user } = useUser();
   const { toast } = useToast();
 
@@ -38,19 +38,15 @@ export default function ThreadPage() {
     if (!threadId) return;
 
     setLoading(true);
-    // Simulate fetching data
-    setTimeout(() => {
-        const foundThread = forumThreads.find((t) => t.id === threadId);
-        if (foundThread) {
-          setThread(foundThread);
-          const threadReplies = mockReplies.filter((r) => r.threadId === threadId);
-          setReplies(threadReplies);
-        } else {
-          setThread(null);
-        }
-        setLoading(false);
-    }, 500);
-
+    const foundThread = forumThreads.find((t) => t.id === threadId);
+    if (foundThread) {
+      setThread(foundThread);
+      const threadReplies = mockReplies.filter((r) => r.threadId === threadId);
+      setReplies(threadReplies);
+    } else {
+      setThread(null);
+    }
+    setLoading(false);
   }, [threadId]);
 
 
@@ -115,25 +111,22 @@ export default function ThreadPage() {
     }
     setReplying(true);
 
-    // Simulate adding a reply
-    setTimeout(() => {
-        const reply: Reply = {
-            id: (replies.length + 1).toString(),
-            threadId: thread.id,
-            content: newReply,
-            author: user.displayName || user.email || "Anonymous",
-            authorInitials: user.displayName?.charAt(0) || user.email?.charAt(0).toUpperCase() || "A",
-            avatar: user.photoURL || `https://placehold.co/40x40.png`,
-            createdAt: new Date().toISOString(),
-        };
-        setReplies((prevReplies) => [...prevReplies, reply]);
-        setNewReply("");
-        toast({
-            title: "Success!",
-            description: "Your reply has been posted.",
-        });
-        setReplying(false);
-    }, 500);
+    const reply: Reply = {
+        id: (replies.length + 1).toString(),
+        threadId: thread.id,
+        content: newReply,
+        author: user.displayName || user.email || "Anonymous",
+        authorInitials: user.displayName?.charAt(0) || user.email?.charAt(0).toUpperCase() || "A",
+        avatar: user.photoURL || `https://placehold.co/40x40.png`,
+        createdAt: new Date().toISOString(),
+    };
+    setReplies((prevReplies) => [...prevReplies, reply]);
+    setNewReply("");
+    toast({
+        title: "Success!",
+        description: "Your reply has been posted.",
+    });
+    setReplying(false);
   };
   
     const getTimeAgo = (timestamp: any) => {
